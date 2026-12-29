@@ -1,0 +1,81 @@
+FROZEN NOTE, study 4987, "When Life Gives You AI, Will You Turn It Into A Market for Lemons?" (Erlei, Cau, Georgiev, Kumar, Bizer, Gadiraju), arXiv 2601.21650 v1.
+Written before any outcome value was computed. Clock at the end, from `date`.
+
+1. MAIN OUTPUT AND ITS PLACE
+Table 3, PDF page 16: OLS of task coins on disclosure (baseline No disclosure), task fixed effects, standard errors clustered by user,
+run separately by density. Coefficient of Partial (vs No):
+  Low density    36.400 (7.159), N 300
+  Medium density 23.800 (5.835), N 300
+  High density    8.000 (6.878), N 300
+Side numbers of the same table: High density, No vs Partial vs Full: Partial 8.000 (6.871), Full 91.400 (10.531), N 390.
+
+Which numbers decide the level (frozen here, with the reason): the Low and Medium density coefficients. Reason: the sample
+of those two regressions is fully determined by the posted files and the app's own completion rule (see 4): every one of those
+four cells holds exactly 50 completers, as the paper prints. The High density cells are not: the posted files hold 52 completers in
+Partial x High, the paper prints 50, and no rule for the two removed users is stated in the paper, the scripts or the app code.
+So the High density coefficient (8.000) and the three-way High numbers (8.000, 91.400) are judged as side numbers, on the frozen
+sample below, with the gap of two users marked. This is a choice; the project lead may rule otherwise.
+
+2. MATCH RULE (in these words)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong
+variant or "no effect", it must round to the printed digits. Both conditions hold together. Printed digits here are three decimals
+(36.400, 7.159 and so on), so every coefficient and every standard error must round, at three decimals, to the printed value.
+The standard errors are reported beside each coefficient and judged by the same rule. A level-deciding match needs both the
+coefficient and its standard error to match for Low and for Medium.
+
+3. INPUTS (all on the project disk, sha256 in inputs/SOURCES.tsv)
+- m4l_data.zip (OSF qsaun, folder Data): users_rows 2.csv, tasks_rows 2.csv, completions_rows 2.csv, completion_responses_rows 2.csv,
+  pretask_questions_rows 2.csv (plus survey_results and hovered_ai_systems, not used for the merged file).
+- m4l_analysis.zip (folder Analysis Code): data_cleaning_full.py, gen_help_vars.py, analysis_do.py (the script whose OLS block is Table 3),
+  and others not needed for Table 3.
+- m4l_code.zip (folder Implementation Code): src/data/data.json, key "ais": three lists (lowDensity, mediumDensity, highDensity) of ten AI
+  systems each, with id, accuracy, dataQuality, isLemon. This is the table of AI systems; the low-quality flag is isLemon there.
+
+4. THE MERGED FILE (aggregated_result_with_permutation.csv), built by our code, one row per trial
+- Rows: tasks_rows 2.csv, users with a row in completions_rows 2.csv only. Reason: the app (src/app/page.tsx, onTaskCompletion) writes a
+  completion row only when the user has exactly 10 trials in each of the three tasks; this is the app's own completion rule.
+  Seen before freezing: 332 such users, all with 30 distinct (task, question) trials, no duplicates; cells: none-low 50, none-medium 50,
+  none-high 50, partial-low 50, partial-medium 50, partial-high 52, full-high 30. Users with incomplete or duplicated trial rows (4 users with
+  duplicates, all without a completion row) are not in.
+- Sample gate: 330 printed. Ours: 332. The gate passes for the Low and Medium regressions (100 users, N 300 each) and fails by 2 users for
+  the High ones (102 users, N 306; three-way 132 users, N 396). Frozen primary for High: keep all 52 (no rule is invented).
+- Columns: user_id, domain, question_num, task_id, used_ai, ai_system_id, succeeded, time_spent from tasks; state, disclosure, lemon_density,
+  study_id, session_id from users (join on user_id); coins from completions (user total, repeated on each trial row); response from
+  completion_responses (user level, blank when absent); loan_approval, deceptive_reviews, skin_cancer, risk, technology1-4, ai_literacy1-4,
+  attention1-2 from pretask_questions; is_lemon = isLemon of the AI system whose id equals ai_system_id, looked up in data.json "ais"
+  (blank when no AI was used). Values are kept as posted ("true"/"false" text as pandas reads it; disclosure "none"/"partial"/"full").
+- Not added: any permutation column (the name says "with_permutation" but no script reads such a column); survey beliefs.
+- Order of rows: as in tasks_rows 2.csv.
+
+5. THE AUTHORS' SCRIPTS, UNCHANGED
+Copied byte for byte (sha256 checked) into a run folder with the merged file, run with that folder as the working directory:
+data_cleaning_full.py, then gen_help_vars.py, then analysis_do.py (Python 3, pandas 2.2.3, statsmodels 0.14.6, numpy 1.26.4).
+Table 3 is read from the printed summaries of analysis_do.py's four OLS blocks (statsmodels prints 4 decimals). No change to any script.
+If a script cannot run unchanged, the swap is named and our own Table 3 code (below) carries the number.
+Our own Table 3 code (cross-check, always run): task coins = 30 x correct trials per user and task; OLS of task coins on a Partial dummy
+(and Full dummy in the three-way model) plus task dummies, within each density, cluster-robust by user with statsmodels' default
+small-sample correction (same as the authors' fit call). Must agree with the authors' script to 1e-6.
+
+6. TESTS THAT MUST FAIL (planted errors, run before the result is read)
+- merge key: join users on a shifted user_id -> cell counts gate fails;
+- wrong filter: keep all users with any trials instead of completers -> cell counts gate fails;
+- wrong aggregation: task coins from used_ai instead of succeeded -> cross-check of task coins against completions' total coins fails
+  (sum of the three task coins must equal the posted completion coins for every user);
+- wrong lemon lookup: is_lemon from a different density list -> test "every delegated trial's ai_system_id is found in the list of the
+  user's own density" fails.
+Checks that must pass: 332 users; 50/50/50/50/50/52/30; 30 trials each; total coins per user equal to completions coins; every delegated
+trial's AI id found in the user's density list; every non-delegated trial has no AI id.
+
+7. DIAGNOSTICS (after the result only, never deciding the level)
+For High density: the range of the Partial coefficient over all 1,326 ways of removing 2 of the 52 Partial-High users; and the rule
+"remove the two Partial-High users whose first recorded hover is latest" (a stand-in for over-recruitment on Prolific).
+
+8. WHAT I HAD SEEN BEFORE THIS NOTE
+Column names, row counts, users by state, condition and attention check, trial counts per user, duplicate rows. No coins, no
+correct-share, no delegation share, no regression. The intake wiki page as cut by the census project (the reading's arithmetic removed).
+The paper's Table 3 (the targets above).
+
+Clock:
+Tue Dec 29 12:43:27 PST 2026
+
+[Public copy, 29 December 2026: "the Improvement lead" in the list of what had been seen was replaced by "the census project" (an internal name).]

@@ -1,0 +1,29 @@
+PASS	users in merged file	expected 332	got 332
+PASS	users by cell (disclosure, density)	expected {('none', 'low'): 50, ('none', 'medium'): 50, ('none', 'high'): 50, ('partial', 'low'): 50, ('partial', 'medium'): 50, ('partial', 'high'): 52, ('full', 'high'): 30}	got {('none', 'low'): 50, ('none', 'medium'): 50, ('none', 'high'): 50, ('partial', 'low'): 50, ('partial', 'medium'): 50, ('partial', 'high'): 52, ('full', 'high'): 30}
+PASS	30 trials for every user	expected 30	got 30-30
+PASS	no duplicated (user, task, question)	expected 9960	got 9960
+PASS	30 x correct trials = posted completion coins, every user	expected all equal	got 332 of 332 equal
+PASS	delegated trials: AI id found in the user's own density list	expected 4761	got 4761
+PASS	trials without AI have no AI id	expected 5199	got 5199
+PASS	lemons among the 10 AI systems of each density (design 3, 6, 9)	expected {'low': 3, 'medium': 6, 'high': 9}	got {'low': 3, 'medium': 6, 'high': 9}
+PASS	authors' script copied unchanged: data_cleaning_full.py	sha256 9149b07bc4276244
+PASS	authors' script ran: data_cleaning_full.py	exit 0
+PASS	authors' script copied unchanged: gen_help_vars.py	sha256 1658494ff33eaca0
+PASS	authors' script ran: gen_help_vars.py	exit 0
+PASS	authors' script copied unchanged: analysis_do.py	sha256 b8dd3a99618177d2
+PASS	authors' script ran: analysis_do.py	exit 0
+PASS	ours vs authors' script, Low partial	ours 36.400000	authors' script 36.4000
+PASS	ours vs authors' script, Low partial	ours 7.158937	authors' script 7.159
+PASS	N ours vs authors' script, Low	300	300
+PASS	ours vs authors' script, Medium partial	ours 23.800000	authors' script 23.8000
+PASS	ours vs authors' script, Medium partial	ours 5.834601	authors' script 5.835
+PASS	N ours vs authors' script, Medium	300	300
+PASS	ours vs authors' script, High partial	ours 7.707692	authors' script 7.7077
+PASS	ours vs authors' script, High partial	ours 6.789637	authors' script 6.790
+PASS	N ours vs authors' script, High	306	306
+PASS	ours vs authors' script, High three-way partial	ours 7.707692	authors' script 7.7077
+PASS	ours vs authors' script, High three-way partial	ours 6.783006	authors' script 6.783
+PASS	N ours vs authors' script, High three-way	396	396
+PASS	ours vs authors' script, High three-way full	ours 91.400000	authors' script 91.4000
+PASS	ours vs authors' script, High three-way full	ours 10.529636	authors' script 10.530
+PASS	N ours vs authors' script, High three-way	396	396

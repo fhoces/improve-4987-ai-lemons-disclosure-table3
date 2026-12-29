@@ -1,0 +1,6 @@
+model	term	coef	se	n	users	coef_printed	se_printed	n_authors
+Low	partial	36.400000	7.158937	300	100	36.4000	7.159	300
+Medium	partial	23.800000	5.834601	300	100	23.8000	5.835	300
+High	partial	7.707692	6.789637	306	102	7.7077	6.790	306
+High three-way	partial	7.707692	6.783006	396	132	7.7077	6.783	396
+High three-way	full	91.400000	10.529636	396	132	91.4000	10.530	396

@@ -1,0 +1,15 @@
+MATCH	Low partial coef	ours 36.4000	printed 36.400	decides level
+MATCH	Low partial se	ours 7.1589	printed 7.159	decides level
+MATCH	Low N	ours 300	printed 300	decides level
+MATCH	Medium partial coef	ours 23.8000	printed 23.800	decides level
+MATCH	Medium partial se	ours 5.8346	printed 5.835	decides level
+MATCH	Medium N	ours 300	printed 300	decides level
+MISS	High partial coef	ours 7.7077	printed 8.000	side (sample gap of 2 users)
+MISS	High partial se	ours 6.7896	printed 6.878	side (sample gap of 2 users)
+MISS	High N	ours 306	printed 300	side (sample gap of 2 users)
+MISS	High three-way partial coef	ours 7.7077	printed 8.000	side (sample gap of 2 users)
+MISS	High three-way partial se	ours 6.7830	printed 6.871	side (sample gap of 2 users)
+MISS	High three-way N	ours 396	printed 390	side (sample gap of 2 users)
+MATCH	High three-way full coef	ours 91.4000	printed 91.400	side (sample gap of 2 users)
+MISS	High three-way full se	ours 10.5296	printed 10.531	side (sample gap of 2 users)
+MISS	High three-way N	ours 396	printed 390	side (sample gap of 2 users)

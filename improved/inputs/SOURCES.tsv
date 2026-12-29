@@ -1,0 +1,4 @@
+file	public_address	date	sha256	size_bytes	note
+m4l_data.zip	https://osf.io/qsaun (OSF folder Data; view-only link printed in the paper, footnote 18)	2026-12-26	00fb3a0c3e89a9abac75ebd25b9f2e158af608bb0a74ab2cf6bd3b867ab89de4	472997	copy on the project disk, fetched through the OSF API on 26 Dec 2026, checksum equal to OSF's
+m4l_analysis.zip	https://osf.io/qsaun (OSF folder Analysis Code; view-only link printed in the paper, footnote 18)	2026-12-26	7989d634a9cad37e92c87949352445184228581cc674626c8e8a502cafd689f5	24371	copy on the project disk, fetched through the OSF API on 26 Dec 2026, checksum equal to OSF's
+m4l_code.zip	https://osf.io/qsaun (OSF folder Implementation Code; view-only link printed in the paper, footnote 18)	2026-12-26	51af2fef412ada113bdc5c095df37d23ec26b26f0dfe0287b97a0848eb46c8f2	4620910	copy on the project disk, fetched through the OSF API on 26 Dec 2026, checksum equal to OSF's

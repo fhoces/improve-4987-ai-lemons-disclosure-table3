@@ -1,0 +1,6 @@
+model	term	coef	se	n	role
+Low	partial	36.400	7.159	300	decides level
+Medium	partial	23.800	5.835	300	decides level
+High	partial	8.000	6.878	300	side (sample gap of 2 users)
+High three-way	partial	8.000	6.871	390	side (sample gap of 2 users)
+High three-way	full	91.400	10.531	390	side (sample gap of 2 users)

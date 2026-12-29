@@ -1,0 +1,11 @@
+choice	option taken	alternatives	place in the paper or package	effect
+which users enter	users with a completion row (the app writes one only after 10 trials in each of the three tasks): 332	users in state fully_completed only (310); any user with trials	paper p. 13 (330 participants, 50 per cell, 30 in Full x High); app code page.tsx (completion rule)	Low and Medium cells exactly 50 each, as printed; Partial x High holds 52, printed 50
+the 2 extra Partial x High users	kept (no rule is published)	remove 2 by a stand-in rule (diagnostic only)	not stated in the paper, scripts or app code	High numbers are side numbers, marked with the gap; N 306 and 396 against printed 300 and 390
+which numbers decide the level	Low and Medium Partial coefficients and their standard errors	all three densities	Table 3, p. 16	frozen before any coefficient was computed, after the cell sizes were seen (log/frozen.txt); the census score names all three densities, so the project lead rules on it
+low-quality flag (is_lemon)	isLemon of the chosen AI system, looked up by id in the app's table of AI systems (data.json, key ais)	none needed	paper section 4.1.1; implementation code	not used by Table 3; enables the authors' lemon-share blocks
+coins column	user total from completions, repeated on each trial row	left out	gen_help_vars.py comment ("30 duplicated coin columns")	none on Table 3 (task coins come from succeeded)
+response column	user-level answer from completion_responses, blank when absent	left out	data_cleaning_full.py candidate list	none on Table 3
+user-level columns	users table and pre-task answers joined on user_id	users table only	r_full_coins.R needs the pre-task answers	none on Table 3
+permutation columns	none added	instance or AI permutation index	file name aggregated_result_with_permutation.csv	no posted script reads one
+order of rows	as in tasks_rows 2.csv	sorted	none	none (scripts pivot by user, task, question)
+software	Python 3, pandas 2.2.3, statsmodels 0.14.6, numpy 1.26.4	versions of the authors (not stated)	none	cluster-robust errors with statsmodels' default small-sample correction, as the authors' call
