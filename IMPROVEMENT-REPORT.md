@@ -52,3 +52,7 @@ From the folder `improved/`: `python3 code/run_all.py <folder with the zips> out
 
 ## 9. Files
 Nothing of the authors is copied; their files come from OSF. `improved/`: `code/` (the merged file, the run of the authors' scripts, our Table 3), `test/` (printed targets, comparison, planted errors, diagnostic), `out/checks.txt`, `out/choices.tsv`, `out/table3.tsv`, `out/targets_compare.txt`, and `log/frozen.txt` (the note written before the run). The merged file, the logs of the authors' scripts and the diagnostic's list of participants are made by the commands and are not in the repository.
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 6 of 6, does not change.
