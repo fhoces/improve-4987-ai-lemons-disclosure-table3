@@ -5,8 +5,8 @@
 | Study | When Life Gives You AI, Will You Turn It Into A Market for Lemons? Understanding How Information Asymmetries About AI System Capabilities Affect Market Outcomes and Adoption |
 | Authors | Alexander Erlei, Federico Cau, Radoslav Georgiev, Sagar Kumar, Kilian Bizer, Ujwal Gadiraju, 2026 |
 | Version used | arXiv version 1, 29 January 2026, https://arxiv.org/abs/2601.21650 |
-| Census score before | 4 of 7: inputs not published. The authors posted their raw experiment tables and their analysis code, but every script starts from a merged file of all trials that is not posted and that no posted script builds. |
-| Census score after | 7 of 7, by the ruling of the project lead (29 December 2026): the Low and Medium results decide (the authors' scripts, unchanged, run on a merged file rebuilt from the posted raw answers, and give every printed digit of them); the High density result is a side number that misses; marks "merged file rebuilt from the posted tables" and "two users of one cell not identified: high density misses" |
+| Census score before | 3 of 6: inputs not published. The authors posted their raw experiment tables and their analysis code, but every script starts from a merged file of all trials that is not posted and that no posted script builds. |
+| Census score after | 6 of 6, by the ruling of the project lead (29 December 2026): the Low and Medium results decide (the authors' scripts, unchanged, run on a merged file rebuilt from the posted raw answers, and give every printed digit of them); the High density result is a side number that misses; marks "merged file rebuilt from the posted tables" and "two users of one cell not identified: high density misses" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.11 dollars at API list prices: 2.70 for the searches, the code and its checks and 2.41 for the second check and this repository |
